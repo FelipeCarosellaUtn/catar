@@ -1,9 +1,22 @@
-import example.pepita
+import cocineros.*
+import platos.*
 
-describe "group of tests for pepita" {
 
-  test "pepita has initial energy" {
-    assert.equals(100, pepita.energy())
+describe "group de test de cata de un pastelero" {
+  const pastelero = new Cocinero(especialidad=new Pastelero(dulzorDeseado=400),nombre="pedro")
+  const postre = new Postre(cantidadColores=4)
+  const principal = new Principal(cantidadAzucar=100,esBonito=true)
+  const entrada = new Entrada()
+  test "pastelero cata postre" {
+    assert.equals(1.5, pastelero.catar(postre))
+  }
+
+  test "pastelero cata principal" {
+    assert.equals(1.25, pastelero.catar(principal))
+  }
+
+ test "pastelero cata entrada" {
+    assert.equals(0, pastelero.catar(entrada))
   }
 
 }
